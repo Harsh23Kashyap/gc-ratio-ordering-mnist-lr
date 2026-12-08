@@ -1,0 +1,54 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, no rebuild); PYTHONDONTWRITEBYTECODE=1, python -B, new run directory; data read from the shared MNIST cache (no model or result caches exist in the runner)",
+ "original_run": "results/runs/primary-1",
+ "rerun_run": "results/runs/primary-rerun-1",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 bash -c \"cd ./environment && .venv/bin/python -B ../scripts/run_primary.py primary-rerun-1\""
+ ],
+ "compared": [
+  "primary.verdict",
+  "primary.wins",
+  "runs[*].drop"
+ ],
+ "excluded_fields": [
+  "runs[*].seconds"
+ ],
+ "tolerances": {
+  "primary.verdict": "exact",
+  "primary.wins": "within 1",
+  "runs[*].drop": "within 0.01 (1 point)"
+ },
+ "informational": [
+  {
+   "field": "clean_acc",
+   "original": 0.919,
+   "rerun": 0.919,
+   "equal": true
+  },
+  {
+   "field": "target_acc",
+   "original": 0.6016,
+   "rerun": 0.6016,
+   "equal": true
+  },
+  {
+   "field": "tau2",
+   "original": 3.9035243271941544,
+   "rerun": 3.9035243271941544,
+   "equal": true
+  },
+  {
+   "field": "secondary.verdict",
+   "original": "inconclusive",
+   "rerun": "inconclusive"
+  },
+  {
+   "field": "max abs drop difference (points)",
+   "value": 0.0,
+   "all drops bit-equal": true
+  }
+ ],
+ "matched": true,
+ "differences": []
+}

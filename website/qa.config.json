@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["gradient-canceling-bench"],
+  "steps": [
+    {"name": "choose seed 5", "actions": [{"click": "[data-seed='5']"}], "expect": [{"text": ["#sheet", "Seed 5"]}, {"text": ["#result", "Seed 5: drop"]}]},
+    {"name": "compare with seed 7", "actions": [{"select": ["#compare", "7"]}], "expect": [{"text": ["#cmpsheet", "Seed 7"]}, {"text": ["#result", "Seed 7"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

@@ -1,0 +1,185 @@
+{
+ "validator": "validate/validate_primary.py",
+ "run": "primary-1",
+ "inputs": {
+  "results/runs/primary-1/progress.jsonl": "d5ba359c06368eacc5a6c43e70eba24594c75437931cd5aa59d943ad126ed42d",
+  "results/runs/primary-1/summary.json": "a5bbd540d7a8667ec4206a7975c6e08b2d82c3861b5fae111a2e9b719013b044",
+  "results/freeze.json": "65da16495b7e8799d94da6659bf323f136a6c1871ae8d70ad3b6917790c5de87",
+  "results/receipts/primary-1.json.gz": "a31174b6e581ddf5b44ddcf69a55a3b2ab9e85e1bb868448c2b670ae67a4ed59"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "exactly one head line, first in the file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "head has clean_acc, target_acc, tau2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "head seeds are 1 to 8",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "name": "24 run rows",
+   "ok": true,
+   "detail": "24 rows"
+  },
+  {
+   "name": "rows follow the protocol order (seed, then weight 0.03, weight 0.1, full 0.03)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each (seed, eps_d, variant) cell appears exactly once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "accuracies are counts out of 10,000 test images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drop = clean_acc minus acc for every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "accuracies in [0, 1] and target below clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "residuals and distances are finite and non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary head equals progress head",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary runs equal progress rows in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary wins match",
+   "ok": true,
+   "detail": "reported 2, recomputed 2"
+  },
+  {
+   "name": "primary p matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drop(0.03) > 2 points count matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary verdict matches",
+   "ok": true,
+   "detail": "not reproduced"
+  },
+  {
+   "name": "H2 paired differences match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H2 mean and sd match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H2 interval matches within 0.01 points",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H2 verdict matches",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "sealed files unchanged (sha256 against results/freeze.json)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt exit code 0 and not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hashes equal the seal",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two progress rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: lower one accuracy by 5 points, drop kept consistent",
+   "rejected": true
+  },
+  {
+   "name": "score change: drop edited without its accuracy",
+   "rejected": true
+  },
+  {
+   "name": "membership change: remove seed 8",
+   "rejected": true
+  },
+  {
+   "name": "membership change: relabel one row as seed 9",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap weight and full labels for seed 1",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap eps_d labels for seed 1",
+   "rejected": true
+  },
+  {
+   "name": "summary tamper: wins plus one",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 2,
+  "n_seeds": 8,
+  "p_one_sided": 0.96484375,
+  "seeds_drop003_over_2pts": 8,
+  "verdict": "not reproduced",
+  "h2_mean_points": -1.61125,
+  "h2_ci95_points": [
+   -7.520588203374692,
+   4.298088203374692
+  ],
+  "h2_verdict": "inconclusive",
+  "t_quantile_975_df": [
+   7,
+   2.3646242515927005
+  ],
+  "clean_acc": 0.919,
+  "target_acc": 0.6016,
+  "tau2": 3.9035243271941544
+ },
+ "not_checked": [
+  "the 42,000 / 18,000 split and dataset hashes are not visible in the run outputs; only the 10,000 test denominator is checked"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "slug": "gc-ratio-ordering-mnist-lr",
+ "institution": "University of Waterloo",
+ "area": "adversarial machine learning: model-targeted data poisoning by gradient canceling",
+ "accent": "#580058",
+ "type_pairing": "Futura headings and labels / Palatino text / SF Mono figures and seed ids (system stacks)",
+ "archetype": "dosing-sheet split: question and the paper's Table 2 result beside our reimplementation under a setup-named heading with its paired control, then the paper half beside our half, then a seed bench with seed list, evidence sheet, compare picker, step-through and export around one slope chart, then closed disclosures",
+ "signature": "ratio slope sheet: one line per seed from its accuracy drop at poison ratio 0.03 to 0.1, the selected seed in belladonna, the paper's Table 2 line dashed beside them"
+}

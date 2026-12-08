@@ -1,0 +1,168 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With weight-only Gradient Canceling on MNIST logistic regression, a poison ratio of 0.1 gave a larger accuracy drop than 0.03 in 2 of 8 seeds (one-sided sign test p = 0.965), so the paper's ordering was not reproduced under our setup.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/primary-1/summary.json#/primary/wins",
+    "results/runs/primary-1/summary.json#/primary/p_one_sided",
+    "results/runs/primary-1/summary.json#/primary/verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.1",
+    "0.03",
+    "2",
+    "8",
+    "0.965"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paper reports drops of 22.97 points at epsilon_d = 0.03 and 63.83 points at 0.1 (Table 2, arXiv 2303.03592v3).",
+   "label": "proposed",
+   "evidence": [
+    "SOURCES.md",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "22.97",
+    "0.03",
+    "63.83",
+    "0.1",
+    "2",
+    "2303.03592"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Our drop at 0.03 averaged 22.39 points over 8 seeds (range 14.81 to 34.14) and was above 2 points in 8 of 8 seeds; our drop at 0.1 averaged 16.81 points (range 10.49 to 28.24), each scored on 10,000 test images.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/primary-1/summary.json#/runs",
+    "results/runs/primary-1/summary.json#/primary/seeds_drop003_over_2pts"
+   ],
+   "display_values": [
+    "0.03",
+    "22.39",
+    "8",
+    "14.81",
+    "34.14",
+    "2",
+    "0.1",
+    "16.81",
+    "10.49",
+    "28.24",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Clean model 91.90% (paper 92.35%); our GradPC target 60.16%, a 31.74 point drop (paper 70.87); tau(2) of our target 3.90 (paper 1.15).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/primary-1/summary.json#/clean_acc",
+    "results/runs/primary-1/summary.json#/target_acc",
+    "results/runs/primary-1/summary.json#/tau2",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "91.90",
+    "92.35",
+    "60.16",
+    "31.74",
+    "70.87",
+    "2",
+    "3.90",
+    "1.15"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Cancelling the bias gradient as well changed the drop at 0.03 by a mean of minus 1.61 points over 8 seeds (95% t interval minus 7.52 to 4.30): inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/primary-1/summary.json#/secondary/mean",
+    "results/runs/primary-1/summary.json#/secondary/ci95",
+    "results/runs/primary-1/summary.json#/secondary/verdict"
+   ],
+   "display_values": [
+    "0.03",
+    "1.61",
+    "8",
+    "95",
+    "7.52",
+    "4.30"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "At epsilon_d = 0.03 the bias residual of the mixed gradient at the target was 0.305 to 0.306 for both variants in every seed; every retrained model ended 6.76 to 7.55 in L2 from the target, which lies within radius 1 of the clean model.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/primary-1/summary.json#/runs",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.305",
+    "0.306",
+    "6.76",
+    "7.55",
+    "2",
+    "1"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "An independent validator recomputed the result from the progress log: 23 of 23 checks passed and 8 of 8 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/primary-1-validation.json#/passed",
+    "results/primary-1-validation.json#/corruption_tests",
+    "validate/validate_primary.py"
+   ],
+   "display_values": [
+    "23",
+    "8"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun into a new directory matched: all 24 drops bit-equal, same verdict and win count.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/primary-rerun-1-validation.json"
+   ],
+   "display_values": [
+    "24"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "We read the disagreement as a difference in setup: our target is weaker and further out of reach than the paper's, GC uses Adam because the released step rule diverged, and retraining is 100 epochs of SGD.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "FEASIBILITY.md",
+    "BASELINE_FIDELITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "100"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Unrun: a GradPC target matching the paper's 70.87 point drop and tau near 1.15, and a converged L-BFGS retrain.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "70.87",
+    "1.15"
+   ]
+  }
+ ]
+}

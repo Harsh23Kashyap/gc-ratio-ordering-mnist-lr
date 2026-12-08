@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#24221f", "bg": "#f3f2ee", "kind": "text"},
+  {"name": "light muted on paper", "fg": "#5d5a54", "bg": "#f3f2ee", "kind": "text"},
+  {"name": "light accent on paper", "fg": "#580058", "bg": "#f3f2ee", "kind": "text"},
+  {"name": "light paper on accent (pressed button)", "fg": "#f3f2ee", "bg": "#580058", "kind": "text"},
+  {"name": "light ink on panel", "fg": "#24221f", "bg": "#e8e6e0", "kind": "text"},
+  {"name": "light muted on panel", "fg": "#5d5a54", "bg": "#e8e6e0", "kind": "text"},
+  {"name": "light seed line on paper", "fg": "#8a8680", "bg": "#f3f2ee", "kind": "ui"},
+  {"name": "light control border on paper", "fg": "#77736c", "bg": "#f3f2ee", "kind": "ui"},
+  {"name": "dark ink on paper", "fg": "#ecebe7", "bg": "#1b1a19", "kind": "text"},
+  {"name": "dark muted on paper", "fg": "#b3afa7", "bg": "#1b1a19", "kind": "text"},
+  {"name": "dark accent on paper", "fg": "#e2a6e2", "bg": "#1b1a19", "kind": "text"},
+  {"name": "dark paper on accent (pressed button)", "fg": "#1b1a19", "bg": "#e2a6e2", "kind": "text"},
+  {"name": "dark ink on panel", "fg": "#ecebe7", "bg": "#262523", "kind": "text"},
+  {"name": "dark muted on panel", "fg": "#b3afa7", "bg": "#262523", "kind": "text"},
+  {"name": "dark seed line on paper", "fg": "#7f7b74", "bg": "#1b1a19", "kind": "ui"},
+  {"name": "dark control border on paper", "fg": "#8c8880", "bg": "#1b1a19", "kind": "ui"}
+ ]
+}
